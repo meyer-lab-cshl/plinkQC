@@ -75,32 +75,32 @@ any duplicates (rm-dup). The data should start off in Plink 1.9 data format.
 awk 'BEGIN {OFS="\t"}  ($5$6 == "GC" || $5$6 == "CG" \
                         || $5$6 == "AT" || $5$6 == "TA")  {print $2}' \
     $qcdir/$name.bim  > \
-    $qcdir/$name.ac_gt_snps
+    $qcdir/$name.at_gc_snps
 awk 'BEGIN {OFS="\t"}  ($5$6 == "GC" || $5$6 == "CG" \
                         || $5$6 == "AT" || $5$6 == "TA")  {print $2}' \
     $refdir/$refname.bim  > \
-    $qcdir/$refname.ac_gt_snps
+    $qcdir/$refname.at_gc_snps
    
 plink2 --bfile  $refdir/$refname \
       --rm-dup exclude-all \
       --max-alleles 2 \
       --snps-only just-acgt \
-      --exclude $qcdir/$refname.ac_gt_snps \
+      --exclude $qcdir/$refname.at_gc_snps \
       --chr 1-22 \
       --make-bed \
-      --out $qcdir/$refname.no_ac_gt_snps
-mv  $qcdir/$refname.no_ac_gt_snps.log $qcdir/plink_log/$refname.no_ac_gt_snps.log
+      --out $qcdir/$refname.no_at_gc_snps
+mv  $qcdir/$refname.no_at_gc_snps.log $qcdir/plink_log/$refname.no_at_gc_snps.log
 
 plink2 --bfile  $qcdir/$name \
       --rm-dup exclude-all \
       --max-alleles 2 \
       --snps-only just-acgt \
-      --exclude $qcdir/$name.ac_gt_snps \
+      --exclude $qcdir/$name.at_gc_snps \
       --make-bed \
       --chr 1-22 \
       --allow-extra-chr \
-      --out $qcdir/$name.no_ac_gt_snps
-mv  $qcdir/$name.no_ac_gt_snps.log $qcdir/plink_log/$name.no_ac_gt_snps.log
+      --out $qcdir/$name.no_at_gc_snps
+mv  $qcdir/$name.no_at_gc_snps.log $qcdir/plink_log/$name.no_at_gc_snps.log
 ```
 
 ### Renaming variant identifiers
@@ -108,8 +108,8 @@ Variant identifiers can vary between studies. To ensure that the data can be pro
 based on chromosome number and basepair location by using _plinkQC_'s `rename_variant_identifiers` function.
 ``` {R renaming, eval = FALSE}
 library(plinkQC)
-name <- "data.no_ac_gt_snps"
-refname <- "all_hg38.no_ac_gt_snps"
+name <- "data.no_at_gc_snps"
+refname <- "all_hg38.no_at_gc_snps"
 path2plink2 <- "/Users/syed/bin/plink2"
 rename_variant_identifiers(indir=qcdir, qcdir=qcdir, name=name, 
                            path2plink2 = path2plink2)

@@ -71,3 +71,17 @@ test_that("Evaluate ancestry prediction works with phenotypes in score matrix", 
                )
 })
 
+test_that("AncestryCheck vignette uses at_gc_snps and no_at_gc_snps filenames", {
+  vignette_path <- file.path("..", "..", "vignettes", "AncestryCheck.Rmd")
+  skip_if_not(file.exists(vignette_path),
+              "vignettes/AncestryCheck.Rmd not available in check directory")
+  lines <- readLines(vignette_path, warn = FALSE)
+  expect_false(any(grepl("\\.(no_)?ac_gt_snps\\b", lines)))
+  expect_true(any(grepl("\\$qcdir/\\$name\\.at_gc_snps\\b", lines)))
+  expect_true(any(grepl("\\$qcdir/\\$refname\\.at_gc_snps\\b", lines)))
+  expect_true(any(grepl("\\$qcdir/\\$name\\.no_at_gc_snps\\b", lines)))
+  expect_true(any(grepl("\\$qcdir/\\$refname\\.no_at_gc_snps\\b", lines)))
+  expect_true(any(grepl('name <- "data\\.no_at_gc_snps"', lines)))
+  expect_true(any(grepl('refname <- "all_hg38\\.no_at_gc_snps"', lines)))
+})
+
